@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vocabulary Spin Wheel</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Comic+Neue:ital,wght@0,700;1,700&display=swap">
 <style>
 :root{--bg:#fffaf3;--panel:#fffdf8;--ink:#5b474b;--mute:#8d7a7e;--line:#fffaf5;--hub:#ffffff;--bd:#f3dccb;--acc:#e4574e;--accink:#ffffff;color-scheme:light;
@@ -30,6 +32,8 @@ svg{display:block;width:100%;height:auto}
 .stage{position:relative}
 #svg{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
 #svg:focus,#svg:focus-visible{outline:none}
+.circ{color:var(--ink)}
+.circ[hidden]{display:none}
 .app{position:relative;z-index:1}
 .bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .bg span{position:absolute;bottom:-70px;opacity:.55;animation:fl linear infinite}
@@ -49,6 +53,17 @@ h1 span{display:inline-block;-webkit-text-stroke:1.5px #fff;paint-order:stroke f
 #pop .ans{font-family:'Comic Neue','Comic Sans MS',cursive;font-weight:700;font-size:clamp(20px,5vw,30px);margin:2px 0 10px}
 .qmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .qmain textarea{flex:none}
+.cat{margin:10px 0}
+.chead{width:100%;display:flex;align-items:center;gap:8px;background:var(--bg);border:2px solid var(--bd);border-radius:12px;padding:8px 10px;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.dot{width:18px;height:18px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.cn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc{font-size:14px;color:var(--mute);flex:none}
+.chev{flex:none;transition:transform .2s}
+.cat.open .chev{transform:rotate(90deg)}
+.cbody{display:none;padding-top:8px}
+.cat.open .cbody{display:block}
+.pcs{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:17px}
+.pcs .ico{border:2px solid var(--bd);width:32px;height:32px;padding:0;color:var(--ink);font-size:20px;line-height:1;border-radius:50%}
 .setp{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));right:12px;z-index:21;width:250px;background:var(--panel);border:3px solid var(--bd);border-radius:16px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .setp input[type=range]{width:100%;accent-color:var(--acc)}
 .setp p{margin:6px 0 0;color:var(--mute);font-size:16px}
@@ -67,6 +82,17 @@ h1 span{display:inline-block;-webkit-text-stroke:1.5px #fff;paint-order:stroke f
 #pop .ans{font-size:clamp(20px,6vw,26px);margin:0 0 6px}
 #pop .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin-top:2px}
 #pop .tools .btn{font-size:15px;padding:8px 4px}
+}
+@media (max-width:700px),(max-height:560px){
+#pop{display:flex;flex-direction:column;max-height:94vh;max-height:94dvh;padding:14px 12px 10px;overflow:auto}
+#pop>*{flex:none}
+#pop .x{position:absolute;top:8px;right:8px;float:none;margin:0;z-index:2}
+#pop .chip{align-self:center}
+#pop .pic,#pop .pic.big{height:min(30vh,52vw);height:min(30dvh,52vw)}
+@supports selector(:has(*)){
+#pop:has(.pic){height:min(88vh,640px);height:min(88dvh,640px);overflow:hidden}
+#pop:has(.pic) .pic,#pop:has(.pic) .pic.big{flex:1 1 0;min-height:0;width:100%;height:auto;max-width:100%;object-fit:contain}
+}
 }
 @media (prefers-reduced-motion:reduce){.bulb,h1 span,#spin{animation:none}.bg{display:none}}
 .corner{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;display:flex;gap:8px;z-index:20}
@@ -107,7 +133,7 @@ input[type=color]{width:40px;height:36px;padding:0;border:2px solid var(--bd);bo
     <div class="wheelwrap">
       <div class="stage"><svg id="svg" viewBox="-200 -212 400 412" role="img" aria-label="Roulette wheel"></svg><div id="pop" hidden aria-live="polite"></div></div>
       <div class="bar"><button class="btn" id="spin">Spin the wheel</button></div>
-      <div class="corner"><button class="circ" id="tedit" aria-expanded="false" title="Edit wheel" aria-label="Edit wheel">✏️</button><button class="circ" id="tsnd" title="Sound on" aria-label="Sound on">🔊</button><button class="circ" id="tset" title="Timer settings" aria-label="Timer settings">⚙️</button></div>
+      <div class="corner"><button class="circ" id="tedit" aria-expanded="false" title="Edit wheel" aria-label="Edit wheel">✏️</button><button class="circ" id="tsnd" title="Sound on" aria-label="Sound on">🔊</button><button class="circ" id="tset" title="Timer settings" aria-label="Timer settings">⚙️</button><button class="circ" id="tfs" title="Fullscreen" aria-label="Fullscreen"></button></div>
 <div id="setp" class="setp" hidden><label for="tsec">Timer: <b id="tval">5 s</b></label><input type="range" id="tsec" min="0" max="30" step="1" value="5"><p>Set to 0 to turn the timer off.</p></div>
     </div>
     <canvas id="cf" aria-hidden="true"></canvas>
@@ -201,14 +227,14 @@ function spin(){
 }
 function renderEd(){
   $('ed').innerHTML=S.cats.map(function(c,i){
-    return '<div class="cat" style="--cc:'+c.c+'"><div class="row"><input type="color" data-i="'+i+'" data-k="c" value="'+c.c+'" aria-label="Colour"><input type="text" data-i="'+i+'" data-k="n" value="'+esc(c.n)+'" aria-label="Category name" placeholder="English / Indonesian"><button class="ico" data-del="'+i+'" title="Delete category" aria-label="Delete category"'+(S.cats.length<=2?' disabled':'')+'>✕</button></div>'+c.q.map(function(x,j){return qrow(i,j,x)}).join('')+'<button class="btn ghost" data-addq="'+i+'" style="margin-top:6px">Add question</button></div>';
+    return '<div class="cat'+(OC[i]?' open':'')+'" style="--cc:'+c.c+'"><button class="chead" data-tg="'+i+'" aria-expanded="'+(OC[i]?'true':'false')+'"><span class="dot" style="background:'+c.c+'"></span><span class="cn">'+nm(c.n)+'</span><span class="cc">'+cnt(i)+' pcs · '+c.q.length+' Q</span><span class="chev">▸</span></button><div class="cbody"><div class="row"><input type="color" data-i="'+i+'" data-k="c" value="'+c.c+'" aria-label="Colour"><input type="text" data-i="'+i+'" data-k="n" value="'+esc(c.n)+'" aria-label="Category name" placeholder="English / Indonesian"><button class="ico" data-del="'+i+'" title="Delete category" aria-label="Delete category"'+(S.cats.length<=2?' disabled':'')+'>✕</button></div><div class="pcs">Pieces on wheel <button class="ico" data-pm="'+i+':-1" aria-label="Fewer pieces">−</button><b>'+cnt(i)+'</b><button class="ico" data-pm="'+i+':1" aria-label="More pieces">+</button></div>'+c.q.map(function(x,j){return qrow(i,j,x)}).join('')+'<button class="btn ghost" data-addq="'+i+'" style="margin-top:6px">Add question</button></div></div>';
   }).join('');
 }
 $('ed').addEventListener('input',function(e){
   var t=e.target,i=t.getAttribute('data-i'),k=t.getAttribute('data-k');if(i===null)return;
   var c=S.cats[+i];
   if(k==='qt'){c.q[+t.getAttribute('data-j')].t=t.value;delete decks[i]}else if(k==='qa'){c.q[+t.getAttribute('data-j')].a=t.value}
-  else{c[k]=t.value;if(k==='c')t.closest('.cat').style.setProperty('--cc',t.value);drawWheel()}
+  else{c[k]=t.value;if(k==='c')t.closest('.cat').style.setProperty('--cc',t.value);var hd=t.closest('.cat');hd.querySelector('.dot').style.background=c.c;hd.querySelector('.cn').innerHTML=nm(c.n);drawWheel()}
   save();
 });
 $('ed').addEventListener('click',function(e){
@@ -218,20 +244,25 @@ $('ed').addEventListener('click',function(e){
   if(p.delq!==undefined){s=p.delq.split(':');S.cats[+s[0]].q.splice(+s[1],1);delete decks[s[0]];save();renderEd();return}
   if(p.rmi!==undefined){s=p.rmi.split(':');S.cats[+s[0]].q[+s[1]].i='';delete decks[s[0]];save();renderEd();return}
   if(p.pic!==undefined){pickT=p.pic.split(':');$('file').click();return}
+  if(p.tg!==undefined){var ct=b.closest('.cat');OC[p.tg]=!ct.classList.contains('open');ct.classList.toggle('open',OC[p.tg]);b.setAttribute('aria-expanded',OC[p.tg]?'true':'false');return}
+  if(p.pm!==undefined){s=p.pm.split(':');var ci=+s[0],pc=cnt(ci);if(+s[1]>0){if(pc<8)addPiece(ci)}else if(pc>1){S.slices.splice(S.slices.lastIndexOf(ci),1)}save();renderEd();drawWheel();return}
   var d=p.del;if(d===undefined||S.cats.length<=2)return;
   d=+d;S.cats.splice(d,1);
   S.slices=S.slices.filter(function(x){return x!==d}).map(function(x){return x>d?x-1:x});
-  decks={};save();renderEd();drawWheel();
+  decks={};OC={};save();renderEd();drawWheel();
 });
 function qrow(i,j,x){var id=i+':'+j;return '<div class="qrow"><div class="qcol"><button class="qimg" data-pic="'+id+'" aria-label="'+(x.i?'Change image':'Add image')+'">'+(x.i?'<img src="'+x.i+'" alt="">':'+ Image')+'</button>'+(x.i?'<button class="ico sm" data-rmi="'+id+'">Remove</button>':'')+'</div><div class="qmain"><textarea data-i="'+i+'" data-j="'+j+'" data-k="qt" rows="2" aria-label="Question" placeholder="Type a question">'+esc(x.t)+'</textarea><input type="text" data-i="'+i+'" data-j="'+j+'" data-k="qa" value="'+esc(x.a||'')+'" placeholder="Answer: English / Indonesian" aria-label="Answer"></div><button class="ico" data-delq="'+id+'" aria-label="Delete question">✕</button></div>'}
 function nm(n){var p=n.split('/'),e=p.shift().trim();return '<i>'+esc(e)+'</i>'+(p.length?' / '+esc(p.join('/').trim()):'')}
+var OC={};
+function cnt(i){return S.slices.filter(function(x){return x===i}).length}
+function addPiece(ci){var n=S.slices.length,best=0,bs=-1;for(var p=0;p<=n;p++){var a=S.slices.slice(),m=99;a.splice(p,0,ci);a.forEach(function(x,k){if(x===ci&&k!==p){var d=Math.abs(k-p);m=Math.min(m,d,a.length-d)}});if(m>bs){bs=m;best=p}}S.slices.splice(best,0,ci)}
 var pickT=null;
 $('file').addEventListener('change',function(e){var f=e.target.files[0],T=pickT;e.target.value='';if(!f||!T)return;
   var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,900/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0,cv.width,cv.height);var q=S.cats[+T[0]]&&S.cats[+T[0]].q[+T[1]];if(!q)return;q.i=cv.toDataURL('image/jpeg',0.8);delete decks[T[0]];save();renderEd()};im.src=r.result};r.readAsDataURL(f)});
 $('ctr').addEventListener('input',function(e){S.center=e.target.value;drawCenter();save()});
 $('add').onclick=function(){
   S.cats.push({n:'New category',c:PAL[S.cats.length%PAL.length],q:[]});
-  S.slices.push(S.cats.length-1);save();renderEd();drawWheel();
+  S.slices.push(S.cats.length-1);OC[S.cats.length-1]=true;save();renderEd();drawWheel();
   var ta=$('ed').querySelectorAll('input[type=text]');ta[ta.length-1].focus();ta[ta.length-1].select();
 };
 var rt;
@@ -239,7 +270,7 @@ $('reset').onclick=function(){
   var b=$('reset');
   if(!rt){b.textContent='Click again to reset';rt=setTimeout(function(){rt=null;b.textContent='Reset to defaults'},3000);return}
   clearTimeout(rt);rt=null;b.textContent='Reset to defaults';
-  S=fix(clone(DEF));decks={};save();$('ctr').value=S.center;renderEd();drawWheel();drawCenter();
+  S=fix(clone(DEF));decks={};OC={};save();$('ctr').value=S.center;renderEd();drawWheel();drawCenter();
 };
 var AC=null,snd=true,edOpen=false;
 try{snd=localStorage.getItem('narrative-wheel-snd')!=='off';edOpen=localStorage.getItem('narrative-wheel-ed')==='1'}catch(e){}
@@ -287,6 +318,12 @@ function showT(){$('tval').textContent=TS?TS+' s':'Off'}
 tsec.value=TS;showT();
 tsec.addEventListener('input',function(e){TS=Math.max(0,Math.min(30,Math.floor(+e.target.value)||0));showT();try{localStorage.setItem('vocab-timer',TS)}catch(x){}});
 $('tset').onclick=function(){setp.hidden=!setp.hidden};
+var fsb=$('tfs'),fde=document.documentElement,SV='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="',IC_ON=SV+'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',IC_OFF=SV+'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
+function fsUi(){var on=!!fsEl();fsb.innerHTML=on?IC_OFF:IC_ON;fsb.title=on?'Exit fullscreen':'Fullscreen';fsb.setAttribute('aria-label',fsb.title)}
+if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled))fsb.hidden=true;
+fsb.onclick=function(){try{var r=fsEl()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(fde.requestFullscreen||fde.webkitRequestFullscreen).call(fde);if(r&&r.catch)r.catch(function(){})}catch(x){}};
+document.addEventListener('fullscreenchange',fsUi);document.addEventListener('webkitfullscreenchange',fsUi);fsUi();
 document.addEventListener('click',function(e){if(!setp.hidden&&!e.target.closest('#setp')&&!e.target.closest('#tset'))setp.hidden=true});
 var spins=0,stars=0,TC=['#ff3b4a','#0082cc','#3ed604','#ff9f1a','#9b3df2'],h1=document.querySelector('h1');
 h1.setAttribute('aria-label',h1.textContent);
